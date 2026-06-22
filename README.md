@@ -2,6 +2,8 @@
 
 Tampermonkey userscript for removing GitHub's flagged organization error banner.
 
+Project URL: <https://github.com/Iamliuxiaozhen/Hide-GitHub-Flagged-Organization-Banner>
+
 ## Install
 
 1. Open Tampermonkey.
@@ -9,16 +11,12 @@ Tampermonkey userscript for removing GitHub's flagged organization error banner.
 3. Paste the contents of `github-hide-flagged-org-banner.user.js`.
 4. Save and refresh GitHub.
 
-## Configuration
+## Behavior
 
-The organization name is configured in:
-
-```js
-const ORGANIZATION_NAME = 'oliver-ForkHub';
-```
-
-The script removes only the matching GitHub error banner whose heading is:
+The script removes GitHub error banners whose heading matches the flagged organization message pattern:
 
 ```text
-The oliver-ForkHub organization has been flagged.
+The <organization> organization has been flagged.
 ```
+
+No organization name configuration is required.

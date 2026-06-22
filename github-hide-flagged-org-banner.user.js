@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         Hide GitHub Flagged Organization Banner
-// @namespace    https://github.com/
-// @version      1.0.0
-// @description  Remove GitHub's flagged organization global error banner for a specific organization.
+// @namespace    https://github.com/Iamliuxiaozhen/Hide-GitHub-Flagged-Organization-Banner
+// @version      1.0.1
+// @description  Remove GitHub's flagged organization global error banner.
 // @author       Oliver
+// @homepageURL  https://github.com/Iamliuxiaozhen/Hide-GitHub-Flagged-Organization-Banner
 // @match        https://github.com/*
 // @run-at       document-start
 // @grant        none
@@ -12,8 +13,8 @@
 (function () {
   'use strict';
 
-  const ORGANIZATION_NAME = 'oliver-ForkHub';
   const BANNER_SELECTOR = 'section[aria-label="Error"].flash.flash-full.js-notice.flash-error';
+  const FLAGGED_ORG_HEADING_PATTERN = /^the\s+.+\s+organization\s+has\s+been\s+flagged\.$/i;
 
   function isTargetBanner(element) {
     const heading = element.querySelector('h4');
@@ -21,12 +22,11 @@
       return false;
     }
 
-    const headingText = heading.textContent.trim().toLowerCase();
-    return headingText === `the ${ORGANIZATION_NAME.toLowerCase()} organization has been flagged.`;
+    return FLAGGED_ORG_HEADING_PATTERN.test(heading.textContent.trim());
   }
 
   function removeTargetBanners(root) {
-    if (!root || root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE) {
+    if (!root || (root.nodeType !== Node.ELEMENT_NODE && root.nodeType !== Node.DOCUMENT_NODE)) {
       return;
     }
 
